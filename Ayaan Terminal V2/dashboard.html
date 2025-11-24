@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayaan Terminal – Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: #050509;
+      color: #f4f4f5;
+      font-family: system-ui, sans-serif;
+      padding: 24px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .nav a {
+      color: #e4e4e7;
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 15px;
+    }
+    .nav a:hover { color: #22c55e; }
+
+    .card {
+      background: #18181b;
+      padding: 20px;
+      border-radius: 14px;
+      max-width: 900px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="ai_picks.html">AI Picks</a>
+      <a href="chat.html">Chatbot</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </div>
+
+  <h1>Dashboard</h1>
+  <p style="color:#a1a1aa">Your central command center.</p>
+
+  <div class="card">
+    <h2>Market Snapshot</h2>
+    <p>S&P 500: 4,821 (+1.2%)</p>
+    <p>NASDAQ: 15,282 (+1.5%)</p>
+    <p>TSX: 20,410 (+0.6%)</p>
+  </div>
+
+  <div class="card">
+    <h2>Quick Links</h2>
+    <p><a href="watchlist.html">Manage your watchlist →</a></p>
+    <p><a href="ai_picks.html">View AI Top 10 picks →</a></p>
+  </div>
+</body>
+</html>

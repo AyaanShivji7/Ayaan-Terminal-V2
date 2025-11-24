@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ayaan Terminal – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #050509;
+      color: #f4f4f5;
+      padding: 24px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .nav a {
+      color: #e4e4e7;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .nav a:hover { color: #22c55e; }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #a1a1aa;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #18181b;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 700px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 30px rgba(0,0,0,0.6);
+    }
+
+    .field {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    select {
+      background: #020617;
+      border-radius: 999px;
+      border: 1px solid #27272a;
+      color: #e5e7eb;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    .btn {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: #22c55e;
+      color: #022c22;
+    }
+    .btn:hover { opacity: 0.9; }
+
+    .note {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="watchlist.html">Watchlist</a>
+    <a href="ai_picks.html">AI Picks</a>
+    <a href="chat.html">Chatbot</a>
+    <a href="settings.html">Settings</a>
+  </div>
+
+  <h1>Settings</h1>
+  <p class="subtitle">Prototype preferences for your Ayaan Terminal account.</p>
+
+  <div class="card">
+    <h2>Notifications</h2>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" id="notif-daily" checked>
+        Daily email: Top 10 AI picks (7:30 AM MT)
+      </label>
+    </div>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" id="notif-watchlist" checked>
+        Alerts on major moves in my watchlist
+      </label>
+    </div>
+
+    <div class="field">
+      <label>
+        <input type="checkbox" id="notif-news">
+        Alerts on breaking news for high-conviction names
+      </label>
+    </div>
+
+    <div class="field">
+      <span style="display:block;margin-bottom:4px;">Preferred daily briefing time</span>
+      <select id="briefing-time">
+        <option value="730" selected>7:30 AM MT (pre-market)</option>
+        <option value="830">8:30 AM MT (market open)</option>
+        <option value="1500">3:00 PM MT (power hour)</option>
+      </select>
+    </div>
+
+    <button class="btn" id="save-btn">Save settings</button>
+
+    <p class="note" id="status-msg" style="margin-top:8px;">
+      These settings are stored locally in your browser in this prototype.
+    </p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ayaan_settings_v1";
+
+    function loadSettings() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch { return null; }
+    }
+
+    function saveSettings(obj) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    }
+
+    function initSettings() {
+      const saved = loadSettings();
+      const d = document;
+
+      const daily = d.getElementById("notif-daily");
+      const wl = d.getElementById("notif-watchlist");
+      const news = d.getElementById("notif-news");
+      const time = d.getElementById("briefing-time");
+
+      if (saved) {
+        daily.checked = !!saved.daily;
+        wl.checked = !!saved.watchlist;
+        news.checked = !!saved.news;
+        if (saved.time) time.value = saved.time;
+      }
+
+      d.getElementById("save-btn").addEventListener("click", () => {
+        const obj = {
+          daily: daily.checked,
+          watchlist: wl.checked,
+          news: news.checked,
+          time: time.value,
+        };
+        saveSettings(obj);
+        const status = d.getElementById("status-msg");
+        status.textContent = "Settings saved locally. In the real app, this would sync to your backend.";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initSettings);
+  </script>
+</body>
+</html>
